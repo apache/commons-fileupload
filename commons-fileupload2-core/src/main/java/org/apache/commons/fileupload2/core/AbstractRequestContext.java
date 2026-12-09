@@ -89,12 +89,13 @@ public abstract class AbstractRequestContext<T> implements RequestContext {
     /**
      * Tests whether the Request of type {@code multipart/related}?
      *
-     * @return whether the Request is of type {@code multipart/related}
+     * @return whether the Request is of type {@code multipart/related}, false if the Request has no content type.
      * @since 2.0.0
      */
     @Override
     public boolean isMultipartRelated() {
-        return MULTIPART_RELATED.matcher(getContentType()).matches();
+        final var contentType = getContentType();
+        return contentType != null && MULTIPART_RELATED.matcher(contentType).matches();
     }
 
     /**
