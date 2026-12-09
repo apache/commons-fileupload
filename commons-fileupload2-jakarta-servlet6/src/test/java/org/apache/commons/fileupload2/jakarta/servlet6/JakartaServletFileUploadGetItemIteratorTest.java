@@ -31,6 +31,7 @@ import org.apache.commons.fileupload2.core.DiskFileItemFactory;
 import org.apache.commons.fileupload2.core.FileItemInput;
 import org.apache.commons.fileupload2.core.FileItemInputIterator;
 import org.apache.commons.fileupload2.core.FileUploadByteCountLimitException;
+import org.apache.commons.fileupload2.core.FileUploadContentTypeException;
 import org.apache.commons.fileupload2.core.FileUploadException;
 import org.apache.commons.fileupload2.core.FileUploadFileCountLimitException;
 import org.junit.jupiter.api.Test;
@@ -474,6 +475,18 @@ class JakartaServletFileUploadGetItemIteratorTest {
         final HttpServletRequest request = new JakartaMockHttpServletRequest(body, "application/x-www-form-urlencoded");
         final var upload = newUpload();
         assertThrows(FileUploadException.class, () -> upload.getItemIterator(request));
+    }
+
+    /**
+     * A request without a content-type header must cause a {@link FileUploadContentTypeException}, not a {@link NullPointerException}.
+     */
+    @Test
+    void testNullContentTypeThrowsException() {
+        final var body = "hello".getBytes(StandardCharsets.US_ASCII);
+        final HttpServletRequest request = new JakartaMockHttpServletRequest(body, null);
+        final var upload = newUpload();
+        final var e = assertThrows(FileUploadContentTypeException.class, () -> upload.getItemIterator(request));
+        assertNull(e.getContentType());
     }
 
     /**

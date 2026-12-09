@@ -52,6 +52,7 @@ The <action> type attribute can be add,update,fix,remove.
       <action                        type="fix" dev="ggregory" due-to="alhuda, Gary Gregory">Reject malformed base64 payload in RFC 2047 decodeWord (#478).</action>
       <action                        type="fix" dev="ggregory" due-to="alhuda, Gary Gregory">Ignore invalid RFC 2231 extended value so it cannot erase a valid filename (#479).</action>
       <action                        type="fix" dev="ggregory" due-to="Rajesh Tewari, Gary Gregory, Piotr P. Karwasz">FileItemInputIteratorImpl.findNextItem() now uses the max file count (#481).</action>
+      <action                        type="fix" dev="ggregory" due-to="Erwin Fedasz">AbstractRequestContext.isMultipartRelated() throws NullPointerException when the request has no content type, so getItemIterator() and parseRequest() throw it instead of FileUploadContentTypeException.</action>
       <!-- ADD -->
       <!-- UPDATE -->
       <action type="update" dev="ggregory" due-to="Gary Gregory">Bump org.apache.commons:commons-parent from 96 to 108.</action>
