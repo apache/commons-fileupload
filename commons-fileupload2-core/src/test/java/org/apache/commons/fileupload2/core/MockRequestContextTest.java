@@ -174,6 +174,21 @@ class MockRequestContextTest {
     }
 
     /**
+     * Test if a missing {@code content-type} is not {@code multipart/related}
+     */
+    @Test
+    void testIsNotMultipartRelatedWithoutContentType() {
+        final RequestContext request = new MockRequestContext(
+                x -> "1234",
+                () -> 5678L,
+                "Request",
+                "US-ASCII",
+                null,
+                null);
+        assertFalse(request.isMultipartRelated());
+    }
+
+    /**
      * Test the {@code toString()} Output
      */
     @Test
