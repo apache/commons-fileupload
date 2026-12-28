@@ -56,7 +56,7 @@ Documentation
 -------------
 
 More information can be found on the [Apache Commons FileUpload homepage](https://commons.apache.org/proper/commons-fileupload).
-The [Javadoc](https://commons.apache.org/proper/commons-fileupload/apidocs) can be browsed.
+The Javadoc can be browsed.
 Questions related to the usage of Apache Commons FileUpload should be posted to the [user mailing list](https://commons.apache.org/mail-lists.html).
 
 Getting the latest release
